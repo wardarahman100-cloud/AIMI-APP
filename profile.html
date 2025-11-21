@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VIP Quantum App</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Prata&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Roboto', sans-serif;
+        }
+        body {
+            background: #0f172a;
+            color: white;
+            min-height: 100vh;
+        }
+        .page {
+            display: none;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .page.active {
+            display: block;
+        }
+        .logo-box {
+            width: 70px;
+            height: 70px;
+            background-color: #19467C;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 20px;
+        }
+        .logo-text {
+            font-family: 'Prata', serif;
+            font-size: 45px;
+            color: #FFFFFF;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-label {
+            display: block;
+            font-size: 15px;
+            font-weight: 500;
+            color: #333333;
+            margin-bottom: 8px;
+        }
+        .input-field {
+            width: 100%;
+            border: none;
+            outline: none;
+            font-size: 16px;
+            color: #333333;
+            background: transparent;
+            height: 44px;
+            padding: 0;
+            border-bottom: 1px solid #E0E0E0;
+        }
+        .btn-primary {
+            width: 100%;
+            height: 45px;
+            background-color: #EFEFEF;
+            border: 1px solid #D9D9D9;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 500;
+            color: #333333;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        .switch-link {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .switch-link a {
+            color: #19467C;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .quantum-card {
+            background: #1e293b;
+            border-radius: 1rem;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 1px solid #334155;
+        }
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 60px;
+            background-color: #1e293b;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            border-top: 1px solid #334155;
+        }
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 12px;
+        }
+        .nav-active {
+            color: #facc15;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Register Page -->
+    <div id="register-page" class="page active">
+        <div style="max-width: 400px; margin: 0 auto; background: white; min-height: 100vh; padding: 40px 25px;">
+            <div class="logo-box">
+                <span class="logo-text">A</span>
+            </div>
+
+            <h1 style="font-size: 18px; font-weight: 500; color: #333; margin-bottom: 30px; border-bottom: 2px solid #19467C; padding-bottom: 5px; display: inline-block;">
+                Registration
+            </h1>
+
+            <form id="registration-form">
+                <div class="form-group">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" id="reg-name" class="input-field" placeholder="Enter your full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" id="reg-email" class="input-field" placeholder="Enter your email" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Phone Number</label>
+                    <input type="tel" id="reg-phone" class="input-field" placeholder="Enter phone number" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" id="reg-password" class="input-field" placeholder="Enter password" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Confirm Password</label>
+                    <input type="password" id="reg-confirm-password" class="input-field" placeholder="Confirm password" required>
+                </div>
+
+                <button type="submit" class="btn-primary">Register</button>
+            </form>
+
+            <div class="switch-link">
+                <p>Already have an account? <a href="#" id="show-login">Login here</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Page -->
+    <div id="login-page" class="page">
+        <div style="max-width: 400px; margin: 0 auto; background: white; min-height: 100vh; padding: 40px 25px;">
+            <div class="logo-box">
+                <span class="logo-text">A</span>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 40px;">
+                <h1 style="font-size: 32px; font-weight: 700; color: #19467C;">log in</h1>
+                <div style="text-align: center;">
+                    <svg style="width: 45px; height: 45px; margin-bottom: 5px;" viewBox="0 0 24 24">
+                        <path fill="#E43A3A" d="M12 11.5c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm0 2c-3.13 0-5.87 1.15-8 3.5C6.13 18.85 8.87 20 12 20s5.87-1.15 8-3.5c-2.13-2.35-4.87-3.5-8-3.5z"/>
+                        <circle cx="12" cy="3" r="1.5" fill="#FFFFFF"/>
+                    </svg>
+                    <span style="font-size: 14px; font-weight: 500; color: #666;">Service</span>
+                </div>
+            </div>
+
+            <form id="login-form">
+                <div style="position: relative; display: flex; align-items: center; height: 44px; border-bottom: 1px solid #E0E0E0; margin-bottom: 25px;">
+                    <svg style="width: 20px; height: 20px; fill: #888; margin-right: 15px;" viewBox="0 0 24 24">
+                        <path d="M6.62 10.79c1.41 2.83 3.76 5.17 6.59 6.59l2.21-2.21c.27-.27.67-.36 1.02-.24 1.12.37 2.33.58 3.56.58.55 0 1 .45 1 1v3.5c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.23.21 2.44.58 3.56.12.35.03.75-.24 1.02l-2.21 2.21z"/>
+                    </svg>
+                    <input type="tel" id="login-phone" class="input-field" placeholder="Phone Number" required>
+                </div>
+
+                <div style="position: relative; display: flex; align-items: center; height: 44px; border-bottom: 1px solid #E0E0E0; margin-bottom: 25px;">
+                    <svg style="width: 20px; height: 20px; fill: #888; margin-right: 15px;" viewBox="0 0 24 24">
+                        <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.8-9H8.2V6c0-2.04 1.66-3.7 3.7-3.7s3.7 1.66 3.7 3.7v2z"/>
+                    </svg>
+                    <input type="password" id="login-password" class="input-field" placeholder="Enter your password" required>
+                </div>
+
+                <button type="submit" class="btn-primary">Login</button>
+            </form>
+
+            <div style="margin-top: 40px; text-align: center;">
+                <p style="font-size: 16px; color: #333;">Don't have an account? <a href="#" id="show-register" style="color: #19467C; font-weight: 500; text-decoration: none;">Sign up</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- VIP Dashboard -->
+    <div id="vip-page" class="page">
+        <div style="max-width: 600px; margin: 0 auto; padding: 20px; padding-bottom: 80px;">
+            <header style="margin-bottom: 30px; display: flex; justify-content: between; align-items: center;">
+                <h1 style="font-size: 32px; font-weight: bold; background: linear-gradient(45deg, #38bdf8, #2563eb); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                    VIP Quantum
+                </h1>
+                <div style="display: flex; gap: 15px;">
+                    <button style="padding: 10px; border-radius: 50%; background: #334155;">🔔</button>
+                    <button style="padding: 10px; border-radius: 50%; background: #334155;">⚙️</button>
+                </div>
+            </header>
+
+            <div class="quantum-card" style="background: linear-gradient(135deg, #2563eb, #1e40af);">
+                <p style="font-size: 14px; color: #93c5fd;">Net Worth (Total Portfolio)</p>
+                <p style="font-size: 48px; font-weight: bold; margin: 10px 0;">$1,250,900.<span style="font-size: 24px; opacity: 0.7;">55</span></p>
+                <div style="display: flex; justify-content: between; margin-top: 20px; padding-top: 15px; border-top: 1px solid #3b82f6;">
+                    <span style="color: #93c5fd;">+2.85% (Today)</span>
+                    <span style="color: #facc15; font-weight: 600;">Risk Score: A+</span>
+                </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin: 25px 0;">
+                <button class="quantum-card" style="text-align: center; padding: 15px;">
+                    <div style="font-size: 24px;">➕</div>
+                    <span style="font-size: 12px; margin-top: 5px;">Deposit</span>
+                </button>
+                <button class="quantum-card" style="text-align: center; padding: 15px;">
+                    <div style="font-size: 24px;">💳</div>
+                    <span style="font-size: 12px; margin-top: 5px;">Withdraw</span>
+                </button>
+                <button class="quantum-card" style="text-align: center; padding: 15px;">
+                    <div style="font-size: 24px;">📊</div>
+                    <span style="font-size: 12px; margin-top: 5px;">Portfolio</span>
+                </button>
+                <button class="quantum-card" style="text-align: center; padding: 15px;">
+                    <div style="font-size: 24px;">🤖</div>
+                    <span style="font-size: 12px; margin-top: 5px;">AI Assist</span>
+                </button>
+            </div>
+
+            <div class="quantum-card">
+                <h3 style="font-size: 18px; font-weight: 600; color: #facc15; margin-bottom: 15px;">AI Portfolio Optimization</h3>
+                <div style="margin-bottom: 10px;">
+                    <span>Current Strategy:</span>
+                    <span style="color: #10b981; font-weight: 600;">Max Yield (98% Efficiency)</span>
+                </div>
+                <button style="width: 100%; padding: 12px; background: #2563eb; color: white; border: none; border-radius: 8px; font-weight: 600; margin-top: 15px;">
+                    Review & Approve Strategy
+                </button>
+            </div>
+
+            <div class="quantum-card">
+                <h3 style="font-size: 18px; font-weight: 600; color: #818cf8; margin-bottom: 15px;">Market Feed</h3>
+                <div style="space-y-3">
+                    <div style="display: flex; justify-content: between; padding: 10px 0; border-bottom: 1px solid #334155;">
+                        <span>BTC/USD</span>
+                        <div style="text-align: right;">
+                            <span style="color: #10b981; font-weight: 600;">+3.1%</span>
+                            <div style="font-size: 12px; color: #94a3b8;">$65,210</div>
+                        </div>
+                    </div>
+                    <div style="display: flex; justify-content: between; padding: 10px 0;">
+                        <span>ETH/USD</span>
+                        <div style="text-align: right;">
+                            <span style="color: #10b981; font-weight: 600;">+1.5%</span>
+                            <div style="font-size: 12px; color: #94a3b8;">$3,400</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <a href="#" class="nav-item nav-active" data-page="vip">
+                🏠<span>Home</span>
+            </a>
+            <a href="#" class="nav-item" data-page="portfolio">
+                📊<span>Portfolio</span>
+            </a>
+            <a href="#" class="nav-item" data-page="trade">
+                📈<span>Trade</span>
+            </a>
+            <a href="#" class="nav-item" data-page="ai">
+                🤖<span>AI Assist</span>
+            </a>
+            <a href="#" class="nav-item" data-page="profile">
+                👤<span>Profile</span>
+            </a>
+        </nav>
+    </div>
+
+    <script>
+        // Local Storage Functions
+        function saveToLocalStorage(key, data) {
+            localStorage.setItem(key, JSON.stringify(data));
+        }
+
+        function getFromLocalStorage(key) {
+            const data = localStorage.getItem(key);
+            return data ? JSON.parse(data) : null;
+        }
+
+        // Page Navigation
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById(pageId).classList.add('active');
+        }
+
+        // Check if user is already logged in
+        function checkLoginStatus() {
+            const userData = getFromLocalStorage('currentUser');
+            if (userData) {
+                showPage('vip-page');
+            } else {
+                showPage('register-page');
+            }
+        }
+
+        // Register Form
+        document.getElementById('registration-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const userData = {
+                name: document.getElementById('reg-name').value,
+                email: document.getElementById('reg-email').value,
+                phone: document.getElementById('reg-phone').value,
+                password: document.getElementById('reg-password').value,
+                registeredAt: new Date().toISOString()
+            };
+
+            // Save user data to localStorage
+            saveToLocalStorage('userData', userData);
+            saveToLocalStorage('currentUser', userData);
+            
+            alert('Registration successful! Please login.');
+            showPage('login-page');
+            
+            // Pre-fill login form
+            document.getElementById('login-phone').value = userData.phone;
+        });
+
+        // Login Form
+        document.getElementById('login-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const phone = document.getElementById('login-phone').value;
+            const password = document.getElementById('login-password').value;
+            const userData = getFromLocalStorage('userData');
+
+            if (userData && userData.phone === phone && userData.password === password) {
+                saveToLocalStorage('currentUser', userData);
+                showPage('vip-page');
+            } else {
+                alert('Invalid phone number or password!');
+            }
+        });
+
+        // Navigation Links
+        document.getElementById('show-login').addEventListener('click', function(e) {
+            e.preventDefault();
+            showPage('login-page');
+        });
+
+        document.getElementById('show-register').addEventListener('click', function(e) {
+            e.preventDefault();
+            showPage('register-page');
+        });
+
+        // Bottom Navigation
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelectorAll('.nav-item').forEach(nav => {
+                    nav.classList.remove('nav-active');
+                });
+                this.classList.add('nav-active');
+                // Here you can add functionality for different pages
+            });
+        });
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            checkLoginStatus();
+        });
+    </script>
+</body>
+</html>
